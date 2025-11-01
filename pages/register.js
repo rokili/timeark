@@ -16,21 +16,21 @@ export default function Register() {
     e.preventDefault();
     
     if (password !== confirmPassword) {
-      alert('密码不匹配');
+      alert('Passwords do not match');
       return;
     }
 
     setLoading(true);
 
     try {
-      // 注册客户
+      // Register customer
       await registerCustomer(email, password, name);
       
-      alert('注册成功！请检查您的邮箱以确认账户。');
+      alert('Registration successful! Please check your email to confirm your account.');
       router.push('/login');
     } catch (error) {
       console.error('Error registering:', error);
-      alert('注册失败: ' + error.message);
+      alert('Registration failed: ' + error.message);
     } finally {
       setLoading(false);
     }
@@ -39,11 +39,11 @@ export default function Register() {
   return (
     <div className={styles.container}>
       <div className={styles.registerCard}>
-        <h1>注册账户</h1>
+        <h1>Create Account</h1>
         
         <form onSubmit={handleRegister} className={styles.form}>
           <div className={styles.formGroup}>
-            <label htmlFor="name">姓名</label>
+            <label htmlFor="name">Name</label>
             <input
               id="name"
               type="text"
@@ -55,7 +55,7 @@ export default function Register() {
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="email">邮箱</label>
+            <label htmlFor="email">Email</label>
             <input
               id="email"
               type="email"
@@ -67,7 +67,7 @@ export default function Register() {
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="password">密码</label>
+            <label htmlFor="password">Password</label>
             <input
               id="password"
               type="password"
@@ -79,7 +79,7 @@ export default function Register() {
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="confirmPassword">确认密码</label>
+            <label htmlFor="confirmPassword">Confirm Password</label>
             <input
               id="confirmPassword"
               type="password"
@@ -95,18 +95,18 @@ export default function Register() {
             disabled={loading}
             className={styles.submitButton}
           >
-            {loading ? '注册中...' : '注册'}
+            {loading ? 'Registering...' : 'Register'}
           </button>
         </form>
 
         <div className={styles.loginLink}>
           <p>
-            已有账户?{' '}
+            Already have an account?{' '}
             <button 
               onClick={() => router.push('/login')}
               className={styles.linkButton}
             >
-              登录
+              Login
             </button>
           </p>
         </div>

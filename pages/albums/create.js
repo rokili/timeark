@@ -29,27 +29,27 @@ export default function CreateAlbum({ user }) {
 
       if (error) throw error;
 
-      // 创建成功后跳转到相册管理页面
+      // Redirect to albums page after successful creation
       router.push('/albums');
     } catch (error) {
       console.error('Error creating album:', error);
-      alert('创建相册失败: ' + error.message);
+      alert('Failed to create album: ' + error.message);
     } finally {
       setLoading(false);
     }
   };
 
   if (!user) {
-    return <div>请先登录</div>;
+    return <div>Please log in first</div>;
   }
 
   return (
     <div className={styles.container}>
-      <h1>创建新相册</h1>
+      <h1>Create New Album</h1>
       
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.formGroup}>
-          <label htmlFor="title">相册标题</label>
+          <label htmlFor="title">Album Title</label>
           <input
             id="title"
             type="text"
@@ -61,7 +61,7 @@ export default function CreateAlbum({ user }) {
         </div>
 
         <div className={styles.formGroup}>
-          <label htmlFor="description">相册描述</label>
+          <label htmlFor="description">Album Description</label>
           <textarea
             id="description"
             value={description}
@@ -76,14 +76,14 @@ export default function CreateAlbum({ user }) {
             onClick={() => router.push('/albums')}
             className={styles.cancelButton}
           >
-            取消
+            Cancel
           </button>
           <button 
             type="submit" 
             disabled={loading}
             className={styles.submitButton}
           >
-            {loading ? '创建中...' : '创建相册'}
+            {loading ? 'Creating...' : 'Create Album'}
           </button>
         </div>
       </form>

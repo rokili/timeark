@@ -1,68 +1,68 @@
 # TimeArk
 
-TimeArk 是一个基于 [DataGravity](https://datagravity.io) API 的照片存储服务，为用户提供永久的照片存储解决方案。
+TimeArk is a photo storage service based on [DataGravity](https://datagravity.io) API, providing users with permanent photo storage solutions.
 
-## 项目结构
+## Project Structure
 
 ```
 timeark/
-├── components/     # React 组件
-├── lib/           # 工具函数和库
-├── pages/         # Next.js 页面
-├── public/        # 静态资源
-├── styles/        # CSS 样式文件
-└── utils/         # 工具函数
+├── components/     # React components
+├── lib/           # Utility functions and libraries
+├── pages/         # Next.js pages
+├── public/        # Static assets
+├── styles/        # CSS style files
+└── utils/         # Utility functions
 ```
 
-## 技术栈
+## Technology Stack
 
-- [Next.js](https://nextjs.org/) - React 框架
-- [Supabase](https://supabase.io/) - 数据库和认证
-- [DataGravity API](https://datagravity.io) - 存储基础设施
-- [Arweave](https://arweave.org/) - 永久存储
-- [Stripe](https://stripe.com/) - 支付处理
+- [Next.js](https://nextjs.org/) - React framework
+- [Supabase](https://supabase.io/) - Database and authentication
+- [DataGravity API](https://datagravity.io) - Storage infrastructure
+- [Arweave](https://arweave.org/) - Permanent storage
+- [Stripe](https://stripe.com/) - Payment processing
 
-## 功能特性
+## Features
 
-1. 客户注册和认证
-2. 相册创建和管理
-3. 照片上传（原图和缩略图）
-4. 相册静态页面生成和永久存储
-5. 支付集成（Stripe/PayPal）
+1. Customer registration and authentication
+2. Album creation and management
+3. Photo upload (original and thumbnail)
+4. Album static page generation and permanent storage
+5. Payment integration (Stripe/PayPal)
 
-## 开发环境设置
+## Development Environment Setup
 
-1. 安装依赖:
+1. Install dependencies:
    ```bash
    npm install
    ```
 
-2. 运行开发服务器:
+2. Run the development server:
    ```bash
    npm run dev
    ```
 
-3. 构建生产版本:
+3. Build for production:
    ```bash
    npm run build
    ```
 
-## 环境变量
+## Environment Variables
 
-需要配置以下环境变量：
+The following environment variables need to be configured:
 
-- `NEXT_PUBLIC_SUPABASE_URL` - Supabase 项目 URL
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Supabase 匿名密钥
+- `NEXT_PUBLIC_SUPABASE_URL` - Supabase project URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Supabase anonymous key
 - `DATAGRAVITY_API_URL` - DataGravity API URL
-- `DATAGRAVITY_API_KEY` - DataGravity API 密钥
-- `STRIPE_SECRET_KEY` - Stripe 密钥
-- `STRIPE_WEBHOOK_SECRET` - Stripe Webhook 密钥
+- `DATAGRAVITY_API_KEY` - DataGravity API key
+- `STRIPE_SECRET_KEY` - Stripe secret key
+- `STRIPE_WEBHOOK_SECRET` - Stripe webhook secret
 
-## 部署
+## Deployment
 
-部署到 Vercel:
+Deploy to Vercel:
 
-1. 推送代码到 GitHub
-2. 在 Vercel 中连接仓库
-3. 配置环境变量
-4. 部署应用
+1. Push code to GitHub
+2. Connect repository in Vercel
+3. Configure environment variables
+4. Deploy application

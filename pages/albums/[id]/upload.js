@@ -19,7 +19,7 @@ export default function UploadPhotos({ user }) {
 
   const handleUpload = async () => {
     if (files.length === 0) {
-      alert('请先选择照片');
+      alert('Please select photos first');
       return;
     }
 
@@ -27,19 +27,19 @@ export default function UploadPhotos({ user }) {
     setProgress(0);
 
     try {
-      // 逐个上传文件
+      // Upload files one by one
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
         
-        // 读取文件数据
+        // Read file data
         const arrayBuffer = await file.arrayBuffer();
         const buffer = Buffer.from(arrayBuffer);
         
-        // 上传到 Arweave
+        // Upload to Arweave
         const result = await uploadToArweave(buffer, user.id, file.name);
         
         if (result.success) {
-          // 保存照片记录到数据库
+          // Save photo record to database
           const { data: photoData, error: photoError } = await supabase
             .from('photos')
             .insert([
@@ -53,7 +53,7 @@ export default function UploadPhotos({ user }) {
 
           if (photoError) throw photoError;
 
-          // 关联照片到相册
+          // Link photo to album
           const { error: albumPhotoError } = await supabase
             .from('album_photos')
             .insert([
@@ -67,12 +67,12 @@ export default function UploadPhotos({ user }) {
 
           if (albumPhotoError) throw albumPhotoError;
 
-          // 更新进度
+          // Update progress
           setProgress(Math.round(((i + 1) / files.length) * 100));
         }
       }
 
-      // 更新相册状态为已上传
+      // Update album status to uploaded
       await supabase
         .from('albums')
         .update({ 
@@ -81,11 +81,11 @@ export default function UploadPhotos({ user }) {
         })
         .eq('id', id);
 
-      alert('照片上传成功！');
+      alert('Photos uploaded successfully!');
       router.push(`/albums/${id}`);
     } catch (error) {
       console.error('Error uploading photos:', error);
-      alert('上传失败: ' + error.message);
+      alert('Upload failed: ' + error.message);
     } finally {
       setUploading(false);
       setProgress(0);
@@ -99,16 +99,16 @@ export default function UploadPhotos({ user }) {
   };
 
   if (!user) {
-    return <div>请先登录</div>;
+    return <div>Please log in first</div>;
   }
 
   if (!id) {
-    return <div>相册ID无效</div>;
+    return <div>Invalid album ID</div>;
   }
 
   return (
     <div className={styles.container}>
-      <h1>上传照片到相册</h1>
+      <h1>Upload Photos to Album</h1>
       
       <div className={styles.uploadArea}>
         <input
@@ -124,13 +124,13 @@ export default function UploadPhotos({ user }) {
           onClick={() => fileInputRef.current.click()}
           className={styles.browseButton}
         >
-          选择照片
+          Select Photos
         </button>
       </div>
 
       {files.length > 0 && (
         <div className={styles.fileList}>
-          <h3>已选择 {files.length} 张照片:</h3>
+          <h3>Selected {files.length} photos:</h3>
           <ul>
             {files.map((file, index) => (
               <li key={index} className={styles.fileItem}>
@@ -139,7 +139,7 @@ export default function UploadPhotos({ user }) {
                   onClick={() => handleRemoveFile(index)}
                   className={styles.removeButton}
                 >
-                  移除
+                  Remove
                 </button>
               </li>
             ))}
@@ -149,7 +149,7 @@ export default function UploadPhotos({ user }) {
 
       {uploading && (
         <div className={styles.progress}>
-          <p>上传中... {progress}%</p>
+          <p>Uploading... {progress}%</p>
           <div className={styles.progressBar}>
             <div 
               className={styles.progressFill} 
@@ -165,14 +165,14 @@ export default function UploadPhotos({ user }) {
           className={styles.cancelButton}
           disabled={uploading}
         >
-          取消
+          Cancel
         </button>
         <button 
           onClick={handleUpload}
           disabled={uploading || files.length === 0}
           className={styles.uploadButton}
         >
-          {uploading ? '上传中...' : '开始上传'}
+          {uploading ? 'Uploading...' : 'Start Upload'}
         </button>
       </div>
     </div>

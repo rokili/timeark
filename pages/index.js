@@ -5,39 +5,39 @@ export default function Home() {
   return (
     <div className={styles.container}>
       <Head>
-        <title>TimeArk - 永久照片存储</title>
-        <meta name="description" content="为您的珍贵回忆提供永久存储解决方案" />
+        <title>TimeArk - Permanent Photo Storage</title>
+        <meta name="description" content="Permanent storage solution for your precious memories" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
       <main className={styles.main}>
         <h1 className={styles.title}>
-          欢迎使用 <a href="https://timeark.io">TimeArk</a>
+          Welcome to <a href="https://timeark.io">TimeArk</a>
         </h1>
 
         <p className={styles.description}>
-          为您的珍贵回忆提供永久存储解决方案
+          Permanent storage solution for your precious memories
         </p>
 
         <div className={styles.grid}>
           <a href="/albums" className={styles.card}>
-            <h2>我的相册 &rarr;</h2>
-            <p>查看和管理您的相册</p>
+            <h2>My Albums &rarr;</h2>
+            <p>View and manage your albums</p>
           </a>
 
           <a href="/create-album" className={styles.card}>
-            <h2>创建相册 &rarr;</h2>
-            <p>创建新的相册并上传照片</p>
+            <h2>Create Album &rarr;</h2>
+            <p>Create a new album and upload photos</p>
           </a>
 
           <a href="/account" className={styles.card}>
-            <h2>账户设置 &rarr;</h2>
-            <p>管理您的账户信息和订阅</p>
+            <h2>Account Settings &rarr;</h2>
+            <p>Manage your account information and subscriptions</p>
           </a>
 
           <a href="/pricing" className={styles.card}>
-            <h2>价格方案 &rarr;</h2>
-            <p>查看我们的存储方案</p>
+            <h2>Pricing &rarr;</h2>
+            <p>View our storage plans</p>
           </a>
         </div>
       </main>

@@ -20,7 +20,7 @@ export default function AlbumDetail({ user }) {
     try {
       setLoading(true);
       
-      // 获取相册详情
+      // Get album details
       const { data: albumData, error: albumError } = await supabase
         .from('albums')
         .select('*')
@@ -30,7 +30,7 @@ export default function AlbumDetail({ user }) {
       if (albumError) throw albumError;
       setAlbum(albumData);
 
-      // 获取相册中的照片
+      // Get photos in the album
       const { data: photosData, error: photosError } = await supabase
         .from('album_photos')
         .select(`
@@ -54,15 +54,15 @@ export default function AlbumDetail({ user }) {
   }
 
   if (!user) {
-    return <div>请先登录</div>;
+    return <div>Please log in first</div>;
   }
 
   if (loading) {
-    return <div>加载中...</div>;
+    return <div>Loading...</div>;
   }
 
   if (!album) {
-    return <div>相册不存在</div>;
+    return <div>Album not found</div>;
   }
 
   return (
@@ -71,11 +71,11 @@ export default function AlbumDetail({ user }) {
       <p>{album.description}</p>
       
       <div className={styles.albumInfo}>
-        <div>状态: {album.status}</div>
+        <div>Status: {album.status}</div>
         {album.arweave_url && (
           <div>
             <a href={album.arweave_url} target="_blank" rel="noopener noreferrer">
-              查看永久相册页面
+              View Permanent Album Page
             </a>
           </div>
         )}
@@ -87,7 +87,7 @@ export default function AlbumDetail({ user }) {
             onClick={() => router.push(`/albums/${id}/upload`)}
             className={styles.actionButton}
           >
-            上传照片
+            Upload Photos
           </button>
         )}
         
@@ -96,7 +96,7 @@ export default function AlbumDetail({ user }) {
             onClick={() => publishAlbum()}
             className={styles.actionButton}
           >
-            发布相册
+            Publish Album
           </button>
         )}
         
@@ -104,7 +104,7 @@ export default function AlbumDetail({ user }) {
           onClick={() => router.push('/albums')}
           className={styles.backButton}
         >
-          返回相册列表
+          Back to Albums
         </button>
       </div>
 
@@ -119,7 +119,7 @@ export default function AlbumDetail({ user }) {
                   className={styles.thumbnail}
                 />
               ) : (
-                <div className={styles.placeholder}>照片缩略图</div>
+                <div className={styles.placeholder}>Photo Thumbnail</div>
               )}
               <div className={styles.photoInfo}>
                 {item.photos?.filename}

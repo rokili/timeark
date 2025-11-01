@@ -36,26 +36,26 @@ export default function Albums({ user }) {
   }
 
   if (!user) {
-    return <div>请先登录</div>;
+    return <div>Please log in first</div>;
   }
 
   return (
     <div className={styles.container}>
-      <h1>我的相册</h1>
+      <h1>My Albums</h1>
       
       <div className={styles.albumsHeader}>
         <button 
           className={styles.createButton}
           onClick={() => router.push('/albums/create')}
         >
-          创建新相册
+          Create New Album
         </button>
       </div>
 
       {loading ? (
-        <p>加载中...</p>
+        <p>Loading...</p>
       ) : albums.length === 0 ? (
-        <p>您还没有创建任何相册。</p>
+        <p>You haven't created any albums yet.</p>
       ) : (
         <div className={styles.albumsGrid}>
           {albums.map((album) => (
@@ -63,7 +63,7 @@ export default function Albums({ user }) {
               <h3>{album.title}</h3>
               <p>{album.description}</p>
               <div className={styles.albumStatus}>
-                状态: {album.status}
+                Status: {album.status}
               </div>
               {album.arweave_url && (
                 <a 
@@ -72,14 +72,14 @@ export default function Albums({ user }) {
                   rel="noopener noreferrer"
                   className={styles.viewLink}
                 >
-                  查看相册
+                  View Album
                 </a>
               )}
               <button 
                 onClick={() => router.push(`/albums/${album.id}`)}
                 className={styles.editButton}
               >
-                管理
+                Manage
               </button>
             </div>
           ))}
